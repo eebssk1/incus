@@ -82,7 +82,14 @@ jobs:
         run: git config --global safe.directory '*'
 
       - name: load toolchain
-        run: curl -sL "https://github.com/eebssk1/aio_tc_build/releases/latest/download/x86_64-linux-gnu-native.tb2" | tar -C /opt --bz -x
+        run: |
+          # A new release can become latest before its native x86_64 job finishes.
+          releases=https://github.com/eebssk1/aio_tc_build/releases
+          archive=x86_64-linux-gnu-native.tb2
+          curl -fsSL "$releases/latest/download/$archive" -o "$archive" ||
+            curl -fsSL "$releases/download/ab048c22/$archive" -o "$archive"
+          tar -C /opt --bz -xf "$archive"
+          rm "$archive"
 
       - name: set cflags for link
         run: |
@@ -389,6 +396,10 @@ jobs:
           REPO="${PWD}"
 
           cd /build/incus
+
+          # The fork tag lacks post-release commits. Fetch the last upstream pick
+          # with its history, keeping the fork checkout and its tags intact.
+          git fetch --no-tags https://github.com/lxc/incus.git 063a5010d25a40ddaa09873bb7fc2bfb355a82e8
 
           git cherry-pick bedc2654c6d5d83cd4321ebc2e7c0b74afb81cfd  # incusd/storage/zfs: Refuse to populate a pool never used by Incus
           git cherry-pick d5906eadc2104fd9e3a75883fd74988fb7cafb3b  # tests: Check that recovery refuses an unused ZFS dataset
