@@ -397,10 +397,6 @@ jobs:
 
           cd /build/incus
 
-          # The fork tag lacks post-release commits. Fetch the last upstream pick
-          # with its history, keeping the fork checkout and its tags intact.
-          git fetch --no-tags https://github.com/lxc/incus.git 063a5010d25a40ddaa09873bb7fc2bfb355a82e8
-
           git cherry-pick bedc2654c6d5d83cd4321ebc2e7c0b74afb81cfd  # incusd/storage/zfs: Refuse to populate a pool never used by Incus
           git cherry-pick d5906eadc2104fd9e3a75883fd74988fb7cafb3b  # tests: Check that recovery refuses an unused ZFS dataset
           git cherry-pick e4ba92d9d480ad752a8f6c672e00a14196f843ef  # Translated using Weblate (Portuguese)
