@@ -334,7 +334,7 @@ jobs:
           REPO="${PWD}"
 
           cd /build/lxc
-          git checkout 65673029bc1a1924813376617ad272161b045097
+          git checkout 43dd7c03daf65dc3cad64c071aad6b8983f8f7b2
 
           export CFLAGS="$CFLAGS $LTO_FLAGS"
           export LDFLAGS="$LDFLAGS $LTO_FLAGS"
